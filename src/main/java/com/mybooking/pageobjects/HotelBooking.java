@@ -40,7 +40,7 @@ public class HotelBooking {
 	// Dynamic hotel cards - use By instead of @FindBy(WithoutPageFactory)
 
 //	By hotelCardsLocator = By.xpath("//div[contains(@data-testid, 'property-card-container')]");
-	By hotelCardsLocator = By.className("property-card-container");
+	By hotelCardsLocator = By.className("c37d88d9db");
 	
 	By hotelNameLocator = By.xpath(".//div[@data-testid='title']");
 
