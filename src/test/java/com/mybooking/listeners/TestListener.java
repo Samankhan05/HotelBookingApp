@@ -35,7 +35,7 @@ public class TestListener implements ITestListener {
     }
 
     @Override
-    public void `(ITestResult result) {
+    public void onTestFailure(ITestResult result) {
 
         test.get().fail(result.getThrowable());
 
