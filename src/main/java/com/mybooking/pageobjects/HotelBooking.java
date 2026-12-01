@@ -21,7 +21,7 @@ public class HotelBooking {
 //	Constructor
 	public HotelBooking(WebDriver d) {
 		this.driver = d;
-		this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
 		PageFactory.initElements(d, this);
 	}
@@ -39,7 +39,8 @@ public class HotelBooking {
 
 	// Dynamic hotel cards - use By instead of @FindBy(WithoutPageFactory)
 
-	By hotelCardsLocator = By.xpath("//div[contains(@data-testid, 'property-card-container')]");
+//	By hotelCardsLocator = By.xpath("//div[contains(@data-testid, 'property-card-container')]");
+	By hotelCardsLocator = By.xpath("//div[@class='b87c397a13 ee64b0d4a4']");
 	
 	By hotelNameLocator = By.xpath(".//div[@data-testid='title']");
 

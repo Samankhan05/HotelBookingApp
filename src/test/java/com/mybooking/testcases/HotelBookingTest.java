@@ -42,7 +42,7 @@ public class HotelBookingTest {
 
 		driver.manage().window().maximize();
 
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		try {
 			WebElement closePopup = wait.until(
 					ExpectedConditions.elementToBeClickable(By.xpath("//button[contains(@aria-label,'Dismiss')]")));

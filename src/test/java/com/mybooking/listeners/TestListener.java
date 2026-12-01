@@ -35,7 +35,7 @@ public class TestListener implements ITestListener {
     }
 
     @Override
-    public void onTestFailure(ITestResult result) {
+    public void `(ITestResult result) {
 
         test.get().fail(result.getThrowable());
 
@@ -81,3 +81,4 @@ public class TestListener implements ITestListener {
         extent.flush();
     }
 }
+
