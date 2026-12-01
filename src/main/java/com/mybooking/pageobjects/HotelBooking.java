@@ -40,7 +40,7 @@ public class HotelBooking {
 	// Dynamic hotel cards - use By instead of @FindBy(WithoutPageFactory)
 
 //	By hotelCardsLocator = By.xpath("//div[contains(@data-testid, 'property-card-container')]");
-	By hotelCardsLocator = By.className("c37d88d9db");
+	By hotelCardsLocator = By.cssSelector("[data-testid='property-card']");
 	
 	By hotelNameLocator = By.xpath(".//div[@data-testid='title']");
 
@@ -78,27 +78,37 @@ public class HotelBooking {
 
 //	Print top 5 hotels
 	public void printTop5Hotles() {
-		System.out.println("Search Top 5 hotels");
 
-		for (int i = 0; i < 5; i++) {
-			try {
-				List<WebElement> hotelCards = wait
-						.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(hotelCardsLocator));
+	    System.out.println("Search Top 5 hotels");
 
-				WebElement hotel = hotelCards.get(i);
+	    // Wait until at least one hotel card is visible
+	    wait.until(ExpectedConditions.visibilityOfElementLocated(hotelCardsLocator));
 
-				String hotelName = hotel.findElement(hotelNameLocator).getText();
+	    // Get all hotel cards
+	    List<WebElement> hotelCards = driver.findElements(hotelCardsLocator);
 
-				String ratingText = hotel.findElement(hotelRatingLocator).getText();
+	    System.out.println("Total hotel cards found: " + hotelCards.size());
 
-				String rating = ratingText.split("\n")[1];
+	    int count = Math.min(5, hotelCards.size());
 
-				System.out.println((i + 1) + ". " + hotelName + " | Rating: " + rating);
+	    for (int i = 0; i < count; i++) {
 
-			} catch (org.openqa.selenium.StaleElementReferenceException e) {
-				i--;
-			}
-		}
+	        WebElement hotel = hotelCards.get(i);
+
+	        String hotelName = hotel.findElement(hotelNameLocator).getText();
+
+	        String rating = "Not available";
+
+	        List<WebElement> ratings = hotel.findElements(hotelRatingLocator);
+
+	        if (!ratings.isEmpty()) {
+	            rating = ratings.get(0).getText().replace("\n", " ");
+	        }
+
+	        System.out.println(
+	                (i + 1) + ". " + hotelName + " | Rating: " + rating
+	        );
+	    }
 	}
 
 
